@@ -160,6 +160,7 @@ CookR::Logger          # 8 examples  - Logging
 CookR::Executor        # 5 examples  - Execution
 CookR::NativeRunner    # 3 examples  - Agent spawning
 Kimi Code Support      # 9 examples  - Kimi agent integration
+Brainstorm DSL         # 8 examples  - Brainstorming methods
 Integration Tests      # 14 examples - End-to-end with mocks
 ```
 
@@ -257,6 +258,48 @@ approach2 = cook("Implement with Sessions") { review; repeat 2 }
 approach1.vs(approach2).pick("best security")
 ```
 
+### 7. Brainstorming ⭐ NEW
+
+Dedicated brainstorming method with multiple techniques:
+
+```ruby
+# Divergent thinking - many different ideas
+cook("How to improve remote work") do
+  brainstorm count: 5, style: :divergent
+end
+
+# SCAMPER technique
+cook("Improve a coffee mug") do
+  brainstorm count: 7, style: :scamper
+end
+
+# Six Thinking Hats
+cook("Should we build this feature?") do
+  brainstorm count: 6, style: :'6hats'
+end
+
+# Quick brainstorm without review
+cook("Blog post topics") do
+  brainstorm count: 10, style: :divergent, review: false
+end
+```
+
+**Brainstorm Styles:**
+
+| Style | Description |
+|-------|-------------|
+| `:divergent` | Generate many wildly different ideas |
+| `:convergent` | Start broad, narrow to best ideas |
+| `:scamper` | SCAMPER technique (Substitute, Combine, Adapt, Modify, Put to use, Eliminate, Reverse) |
+| `:morphological` | Break into dimensions, combine alternatives systematically |
+| `:'6hats'` | Six Thinking Hats (White, Red, Black, Yellow, Green, Blue) |
+| `:random` | Random word association for unexpected connections |
+
+**Brainstorm Options:**
+- `count:` Number of ideas to generate (default: 5)
+- `style:` Brainstorming technique (default: `:divergent`)
+- `review:` Whether to review ideas (default: true)
+
 ### Executing the DSL
 
 ```ruby
@@ -328,6 +371,9 @@ ruby demo/dsl_parsing_example.rb
 
 # Full Ruby DSL demonstration
 ruby demo/ruby_dsl_demo.rb
+
+# Brainstorm DSL demonstration
+ruby demo/brainstorm_demo.rb
 ```
 
 ## License
